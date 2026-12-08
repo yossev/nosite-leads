@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T15:15+00:00",
+  "updated": "2026-12-08T15:45+00:00",
   "total": 1173,
   "with_mobile": 738,
   "new_today": 1173,
@@ -28,7 +28,5 @@
     "Beauty & Fitness": 39,
     "Services": 89
   },
-  "failed": [
-    "EG-C"
-  ]
+  "failed": []
 }
