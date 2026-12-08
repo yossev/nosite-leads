@@ -100,7 +100,7 @@ function apply() {
   filtered = leads.filter((l) =>
     (!state.gov || l.gov === state.gov) &&
     (!state.cat || l.category === state.cat) &&
-    (!state.status || statusOf(l) === state.status) &&
+    (state.status ? statusOf(l) === state.status : statusOf(l) !== "website") &&
     (!state.wa || mobile(l)) &&
     (!q || [l.name, l.name_en, l.name_ar, l.area, l.address, l.type].join(" ").toLowerCase().includes(q))
   );
@@ -167,13 +167,48 @@ function card(l) {
     store.set("crm", crm);
     node.dataset.status = st.value;
   };
-  st.onchange = save;
+  const hideBtn = node.querySelector(".hide");
+  const syncHideBtn = () => { hideBtn.textContent = st.value === "website" ? "↩ Restore" : "✕ Has website"; };
+  syncHideBtn();
+  st.onchange = () => {
+    const prev = crm[l.id]?.s || "new";
+    save(); syncHideBtn();
+    if ((st.value === "website") !== (prev === "website")) removeCard(node, l, prev);
+  };
   note.onchange = save;
+  hideBtn.onclick = () => {
+    const prev = st.value;
+    st.value = prev === "website" ? "new" : "website";
+    save(); syncHideBtn();
+    removeCard(node, l, prev);
+  };
   // Clicking WhatsApp marks the lead as contacted automatically.
   btns.querySelector(".wa")?.addEventListener("click", () => {
     if (st.value === "new") { st.value = "contacted"; save(); }
   });
   return node;
+}
+
+let toastTimer;
+// Take a card out of the current list (it no longer matches the filter) and offer undo.
+function removeCard(node, l, prevStatus) {
+  const hidden = statusOf(l) === "website";
+  node.classList.add("gone");
+  setTimeout(() => node.remove(), 250);
+  filtered = filtered.filter((x) => x.id !== l.id);
+  shown = Math.max(0, shown - 1);
+  $("count").textContent = `${filtered.length.toLocaleString()} of ${leads.length.toLocaleString()} leads`;
+  $("empty").hidden = filtered.length > 0;
+  $("toastMsg").textContent = hidden ? `Hidden “${l.name}” (has a website)` : `Restored “${l.name}”`;
+  $("toast").hidden = false;
+  $("toastUndo").onclick = () => {
+    crm[l.id] = { ...(crm[l.id] || {}), s: prevStatus };
+    store.set("crm", crm);
+    $("toast").hidden = true;
+    apply();
+  };
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $("toast").hidden = true; }, 6000);
 }
 
 function renderMore() {

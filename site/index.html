@@ -34,6 +34,7 @@
         <option value="interested">Interested</option>
         <option value="no">Not interested</option>
         <option value="client">Client 🎉</option>
+        <option value="website">Hidden: has a website</option>
       </select>
       <select id="sort">
         <option value="score">Best leads first</option>
@@ -88,11 +89,15 @@
           <option value="interested">Interested</option>
           <option value="no">Not interested</option>
           <option value="client">Client 🎉</option>
+          <option value="website">Has a website</option>
         </select>
         <input class="note" placeholder="Note…" dir="auto">
+        <button class="hide ghost" title="This business already has a website. Hide it.">✕ Has website</button>
       </div>
     </article>
   </template>
+
+  <div id="toast" class="toast" hidden><span id="toastMsg"></span><button id="toastUndo">Undo</button></div>
 
   <script src="app.js"></script>
 </body>
