@@ -59,8 +59,8 @@ function stat(n, label) {
 
 async function init() {
   const [data, meta] = await Promise.all([
-    fetch("data/leads.json").then((r) => r.json()),
-    fetch("data/meta.json").then((r) => r.json()).catch(() => ({})),
+    fetch("data/leads.json", { cache: "no-cache" }).then((r) => r.json()),
+    fetch("data/meta.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => ({})),
   ]);
   leads = data;
   const contacted = Object.values(crm).filter((c) => c.s && c.s !== "new").length;

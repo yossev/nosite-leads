@@ -48,6 +48,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Stamp file versions so browsers load the new code
+        run: sed -i "s/__VERSION__/$(git rev-parse --short HEAD)/g" site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
