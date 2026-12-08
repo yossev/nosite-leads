@@ -1,0 +1,28 @@
+{
+  "governorates": {
+    "EG-C": "Cairo",
+    "EG-GZ": "Giza",
+    "EG-ALX": "Alexandria",
+    "EG-KB": "Qalyubia",
+    "EG-DK": "Dakahlia",
+    "EG-SHR": "Sharqia",
+    "EG-GH": "Gharbia",
+    "EG-PTS": "Port Said",
+    "EG-IS": "Ismailia",
+    "EG-SUZ": "Suez",
+    "EG-BA": "Red Sea",
+    "EG-JS": "South Sinai",
+    "EG-LX": "Luxor",
+    "EG-ASN": "Aswan"
+  },
+  "categories": {
+    "Restaurant & Cafe": { "amenity": ["restaurant", "cafe", "fast_food", "ice_cream", "juice_bar"], "shop": ["bakery", "pastry", "confectionery", "coffee"] },
+    "Medical": { "amenity": ["clinic", "dentist", "doctors", "pharmacy", "veterinary"], "healthcare": ["clinic", "dentist", "doctor", "physiotherapist", "laboratory", "optometrist"], "shop": ["optician", "medical_supply"] },
+    "Beauty & Fitness": { "shop": ["hairdresser", "beauty", "cosmetics", "perfumery", "massage"], "leisure": ["fitness_centre", "sports_centre"], "amenity": ["spa"] },
+    "Education": { "amenity": ["school", "kindergarten", "language_school", "music_school", "driving_school", "training", "childcare"], "office": ["educational_institution"] },
+    "Retail": { "shop": ["clothes", "shoes", "jewelry", "furniture", "electronics", "mobile_phone", "computer", "gift", "toys", "books", "florist", "pet", "sports", "bag", "watches", "fabric", "boutique", "interior_decoration", "houseware", "hardware", "doityourself", "car_parts", "tyres"] },
+    "Services": { "shop": ["car_repair", "laundry", "dry_cleaning", "tailor", "photo", "copyshop", "travel_agency", "car"], "craft": ["carpenter", "electrician", "plumber", "photographer", "printer", "upholsterer", "tailor", "metal_construction"], "office": ["lawyer", "accountant", "estate_agent", "travel_agent", "architect", "insurance"], "amenity": ["car_wash"] },
+    "Hospitality": { "tourism": ["hotel", "guest_house", "hostel", "apartment"] }
+  },
+  "require_contact": true
+}

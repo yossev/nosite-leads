@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NoSite Leads · Egyptian businesses without a website</title>
+  <meta name="description" content="Free, auto-updated list of Egyptian businesses that have no website, from OpenStreetMap.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📍</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand">
+        <span class="logo">📍</span>
+        <div>
+          <h1>NoSite Leads</h1>
+          <p class="tag">Egyptian businesses without a website, updated automatically every week.</p>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel filters">
+      <input id="q" type="search" placeholder="Search name, area, address…" autocomplete="off">
+      <select id="gov"><option value="">All governorates</option></select>
+      <select id="cat"><option value="">All categories</option></select>
+      <select id="status">
+        <option value="">Any status</option>
+        <option value="new">Not contacted</option>
+        <option value="contacted">Contacted</option>
+        <option value="interested">Interested</option>
+        <option value="no">Not interested</option>
+        <option value="client">Client 🎉</option>
+      </select>
+      <select id="sort">
+        <option value="score">Best leads first</option>
+        <option value="new">Newest first</option>
+        <option value="name">Name A–Z</option>
+      </select>
+      <label class="check"><input id="wa" type="checkbox" checked> WhatsApp number only</label>
+      <div class="actions">
+        <button id="tplBtn" class="ghost">✉️ Message template</button>
+        <button id="csvBtn" class="ghost">⬇️ Export CSV</button>
+      </div>
+    </section>
+
+    <section id="tplPanel" class="panel tpl" hidden>
+      <label for="tpl">Your WhatsApp message. <code>{name}</code> becomes the business name, <code>{area}</code> its area, <code>{type}</code> its type.</label>
+      <textarea id="tpl" rows="6" dir="auto"></textarea>
+      <div class="row">
+        <button id="tplReset" class="ghost">Reset to default</button>
+        <span class="hint">Saved in this browser automatically.</span>
+      </div>
+    </section>
+
+    <p id="count" class="count"></p>
+    <div id="list" class="grid"></div>
+    <div class="more"><button id="moreBtn" hidden>Show more</button></div>
+    <p id="empty" class="empty" hidden>No leads match these filters.</p>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, available under the ODbL.
+       Only public business listings are shown. Your status notes stay in your own browser.</p>
+    <p>Please message businesses one at a time, personally, and stop if they say no.</p>
+  </footer>
+
+  <template id="cardTpl">
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 dir="auto" class="name"></h3>
+          <p dir="auto" class="alt"></p>
+        </div>
+        <span class="score" title="Lead quality score"></span>
+      </div>
+      <p class="meta"></p>
+      <p dir="auto" class="addr"></p>
+      <p class="phones"></p>
+      <div class="btns"></div>
+      <div class="card-foot">
+        <select class="st">
+          <option value="new">Not contacted</option>
+          <option value="contacted">Contacted</option>
+          <option value="interested">Interested</option>
+          <option value="no">Not interested</option>
+          <option value="client">Client 🎉</option>
+        </select>
+        <input class="note" placeholder="Note…" dir="auto">
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

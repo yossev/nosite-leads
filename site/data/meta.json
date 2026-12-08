@@ -1,0 +1,34 @@
+{
+  "updated": "2026-12-08T15:15+00:00",
+  "total": 1173,
+  "with_mobile": 738,
+  "new_today": 1173,
+  "by_gov": {
+    "Alexandria": 136,
+    "Cairo": 290,
+    "Giza": 262,
+    "Red Sea": 276,
+    "Sharqia": 25,
+    "Dakahlia": 44,
+    "Aswan": 16,
+    "Ismailia": 9,
+    "Luxor": 17,
+    "Port Said": 13,
+    "South Sinai": 36,
+    "Gharbia": 24,
+    "Qalyubia": 18,
+    "Suez": 7
+  },
+  "by_category": {
+    "Medical": 235,
+    "Restaurant & Cafe": 373,
+    "Education": 91,
+    "Hospitality": 167,
+    "Retail": 179,
+    "Beauty & Fitness": 39,
+    "Services": 89
+  },
+  "failed": [
+    "EG-C"
+  ]
+}
