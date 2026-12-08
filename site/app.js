@@ -41,8 +41,28 @@ const GOV_AR = {
   "Red Sea": "البحر الأحمر", "South Sinai": "جنوب سيناء", Luxor: "الأقصر", Aswan: "أسوان",
 };
 
+// Common English area names in the data → Arabic. Keys are lowercase letters/digits only.
+const AREA_AR = {
+  cairo: "القاهرة", giza: "الجيزة", alexandria: "إسكندرية", hurghada: "الغردقة", hurgada: "الغردقة",
+  elgouna: "الجونة", fanadirmarina: "الفنادير", makadibay: "مكادي", sharmelsheikh: "شرم الشيخ",
+  sharmashsheikh: "شرم الشيخ", sharmalsheikh: "شرم الشيخ", dahab: "دهب", luxor: "الأقصر", aswan: "أسوان",
+  mansoura: "المنصورة", "6thofoctober": "6 أكتوبر", "6thpfoctober": "6 أكتوبر", "6october": "6 أكتوبر",
+  sheikhzayed: "الشيخ زايد", ismailia: "الإسماعيلية", ismialia: "الإسماعيلية", portsaid: "بورسعيد",
+  suez: "السويس", nasrcity: "مدينة نصر", dokki: "الدقي", banha: "بنها", haram: "الهرم",
+  heliopolis: "مصر الجديدة", newcairo: "التجمع", fifthsettlementnewcairo: "التجمع الخامس",
+  newcairo1cairogovernorate: "القاهرة الجديدة", sahlhashish: "سهل حشيش", maadi: "المعادي", zamalek: "الزمالك",
+  mohandessin: "المهندسين", tanta: "طنطا", zagazig: "الزقازيق",
+};
+
+function areaAr(l) {
+  const a = (l.area || "").trim();
+  if (/[؀-ۿ]/.test(a)) return a;                        // already Arabic
+  const key = a.toLowerCase().replace(/[^a-z0-9]/g, "");
+  return AREA_AR[key] || GOV_AR[l.gov] || l.gov;                  // else fall back to governorate
+}
+
 function message(l) {
-  const area = l.area || GOV_AR[l.gov] || l.gov;
+  const area = areaAr(l);
   const type = TYPE_AR[l.type] || l.type || "خدمات زيكم";
   return tpl.replaceAll("{name}", l.name).replaceAll("{area}", area).replaceAll("{type}", type);
 }
